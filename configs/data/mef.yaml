@@ -1,0 +1,15 @@
+# MEF dataset config - loads directly from TIFF_7frames
+dataset:
+  name: mef
+  root: /home/ljb/program/paper_study/dataset/one/real_hdrv/Real-HDRV-Training/TIFF_7frames/
+  image_size: 384
+  motion_offset: 1
+  train_ratio: 0.8
+  seed: 42
+
+dataloader:
+  batch_size: 2
+  num_workers: 4
+  shuffle: true
+  pin_memory: true
+  drop_last: true

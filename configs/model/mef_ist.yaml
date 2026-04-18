@@ -1,0 +1,30 @@
+# MEF-IST model architecture config
+encoder:
+  backbone: swin_base_patch4_window12_384
+  pretrained: true
+  pretrained_path: /home/ljb/program/python/strategyTwo/swin-base-patch4-window12-384
+  out_indices: [0, 1, 2, 3]
+  extra_half: true
+  in_channels: [1024, 512, 256, 128]  # Decoder order: f4, f3, f2, f1
+
+fusion:
+  feature_channels: [128, 256, 512, 1024]  # Fusion order: f1, f2, f3, f4
+
+reflectance:
+  in_channels: [1024, 512, 256, 128]  # Decoder order: f4, f3, f2, f1
+  base_channels: 64
+  output_channels: 3
+
+shading:
+  in_channels: [1024, 512, 256, 128]  # Decoder order: f4, f3, f2, f1
+  base_channels: 64
+  output_channels: 1  # Scalar illumination intensity
+  use_softplus: false
+
+exposure_conditioning:
+  hidden_dim: 32
+
+semantic:
+  in_channels: 128
+  num_classes: 40
+  enabled: true

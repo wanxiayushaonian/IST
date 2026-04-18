@@ -1,0 +1,17 @@
+# MEF-IST Hydra root config
+defaults:
+  - model: mef_ist
+  - data: mef
+  - train: mef_phase1
+  - _self_
+
+# Hydra output directory configuration
+hydra:
+  run:
+    dir: outputs/mef_ist/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: outputs/mef_ist/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
+
+seed: 42
+device: cuda

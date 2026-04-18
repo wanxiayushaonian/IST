@@ -1,0 +1,22 @@
+# IST model architecture config
+encoder:
+  backbone: swin_base_patch4_window12_384
+  pretrained: true
+  out_indices: [0, 1, 2, 3]
+  extra_half: true
+
+reflectance:
+  in_channels: [1024, 512, 256, 128]
+  base_channels: 64
+  output_channels: 3
+
+shading:
+  in_channels: [1024, 512, 256, 128]
+  base_channels: 64
+  output_channels: 3
+  use_softplus: false
+
+semantic:
+  in_channels: 128
+  num_classes: 40
+  enabled: true

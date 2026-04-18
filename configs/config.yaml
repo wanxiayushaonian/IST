@@ -1,0 +1,17 @@
+# Root Hydra config for Intrinsic Semantic Transformer
+defaults:
+  - model: ist
+  - data: hypersim
+  - train: phase1
+  - _self_
+
+output_dir: ./outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+seed: 42
+device: cuda
+
+hydra:
+  run:
+    dir: ${output_dir}
+  sweep:
+    dir: ./outputs/multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}

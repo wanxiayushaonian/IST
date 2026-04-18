@@ -1,0 +1,43 @@
+# MEF Phase 1 training config
+epochs: 30
+phase1_epochs: 15
+
+optimizer:
+  lr: 1e-4
+  betas: [0.9, 0.999]
+  weight_decay: 1e-5
+
+scheduler:
+  gamma: 0.9
+
+phase2_lr_scale: 0.1
+
+loss:
+  # HDR reconstruction
+  lambda_hdr: 1.0
+  lambda_hdr_l2: 1.0
+  lambda_hdr_dssim: 0.1
+
+  # Cross-exposure reflectance consistency
+  lambda_cross_R: 1.0
+
+  # Shading ratio
+  lambda_shading_ratio: 1.0
+
+  # Exposure warp consistency
+  lambda_exposure_warp: 1.0
+
+  # Edge-aware smoothness
+  lambda_smoothness: 0.5
+  smoothness_beta: 10.0
+
+  # Motion edge consistency
+  lambda_motion_edge: 0.5
+
+  # Semantic
+  lambda_semantic: 0.1
+
+grad_clip: 1.0
+log_interval: 50
+val_interval: 5
+save_interval: 10
